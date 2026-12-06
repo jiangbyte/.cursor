@@ -1,0 +1,42 @@
+---
+description: Vue：优先 script setup + Composition API；函数入参优先 any；请求须处理 loading/失败/取消
+globs: "**/*.{vue,ts,tsx}"
+alwaysApply: true
+---
+
+# Vue
+
+## 组件写法
+
+- 优先 `<script setup lang="ts">` + Composition API；不要无故新写 Options API。
+- 状态用 `ref` / `reactive`；能 `ref` 表达的简单值不必包一层深对象。
+- 可复用逻辑抽到 composable（`useXxx`），就近放当前领域/模块；跨领域再上提（见 `code-change-discipline`）。
+- 模板保持薄：复杂分支与数据变换放 script，不要在 template 堆长表达式。
+
+## 函数与类型
+
+- 与 TypeScript 规则一致：函数入参**禁止**内联对象类型，**优先** `params: any`。
+
+```ts
+// ✅ 优先
+async function loadUser(params: any) { ... }
+
+// ❌ 禁止
+async function loadUser(params: { user_id: string }) { ... }
+```
+
+- `defineProps` / `defineEmits` 可用框架约定的泛型入口；业务函数、composable、普通 util 仍优先 `any`，不要为局部 props 另建一堆 interface 文件。
+- 中文注释与分步说明遵守 `chinese-comments`。
+
+## 请求与副作用
+
+- 异步请求须处理 **loading**、失败提示；可取消的长请求使用 Abort / 等价取消。
+- `watch` / `watchEffect` / 生命周期里发请求要有明确触发条件，避免无依赖或错误依赖导致重复打接口。
+- 组件卸载时取消未完成请求或忽略过期回调，防止卸载后写状态。
+- API JSON 下划线、数字字符串约定见 `typescript`；不要在前端擅自改成驼峰再回传。
+
+## 模板与资源
+
+- `v-for` 必须稳定 `:key`，禁止用随机数当 key。
+- 列表空态、加载态、错误态要显式处理，不要空白闪烁或误当成“无数据成功”。
+- 禁止在前端硬编码密钥、token、私钥。

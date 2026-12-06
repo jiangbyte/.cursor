@@ -1,0 +1,37 @@
+---
+description: 常见 Web 问题：XSS、CSRF、点击劫持、开放重定向、CORS 过宽、Cookie 安全、批量赋值；做 Web/API 前后端联调或安全审查时使用
+alwaysApply: false
+---
+
+# 常见 Web 问题
+
+## XSS
+
+- 默认不把用户 HTML 当可信内容渲染；必须富文本时消毒 / 安全组件，禁止 `v-html` / `dangerouslySetInnerHTML` 直接塞原始输入。
+- 反射型、存储型、DOM 型都要防；URL、属性、JS 上下文各自转义。
+
+## CSRF
+
+- Cookie 会话站点：写操作需 CSRF token 或 SameSite 策略，并校验 Origin / Referer（按项目方案）。
+- 纯 Bearer token 放 Header、不靠 Cookie 自动带上的 API，仍注意 CORS 与 token 窃取面。
+
+## Cookie / 会话
+
+- 会话 Cookie：`HttpOnly`、`Secure`（HTTPS）、合适 `SameSite`；过期与注销服务端失效。
+- 禁止把长期密钥塞进可被 JS 读的存储还当唯一防线。
+
+## CORS / 点击劫持 / 开放重定向
+
+- CORS：精确允许来源，禁止生产 `*` + 带凭证。
+- 管理后台等可加 `X-Frame-Options` / CSP `frame-ancestors` 防点击劫持。
+- 登录回跳、OAuth `redirect_uri` 必须白名单，禁止开放重定向到任意外域。
+
+## 批量赋值与接口暴露
+
+- 禁止客户端随意贴全量字段更新（改 `role`、`balance` 等）；服务端 DTO 白名单字段。
+- 错误与 404/403 策略见 `authorization` / `error-logging`；不要在响应里回显堆栈与内部 SQL。
+
+## 传输与缓存
+
+- 生产强制 HTTPS；敏感页 `Cache-Control` 避免共享缓存泄露。
+- 前端不存明文密码；token 存储最小化、注意 XSS 偷 token。

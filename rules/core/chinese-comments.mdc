@@ -1,5 +1,5 @@
 ---
-description: 源码注释使用中文；逻辑实现用 1 2 3 序号分步说明流程
+description: 源码注释使用中文；逻辑实现用 1 2 3 序号分步说明流程（Python/Go/C#/Java/C/C++/TS/Vue/HTML）
 alwaysApply: true
 ---
 
@@ -13,6 +13,10 @@ alwaysApply: true
 
 有业务/处理流程的方法，必须在实现处用 **1、2、3** 序号注释，按执行顺序详细说明实现流程（每步做什么、为什么、关键分支）。步骤写在对应代码块上方，与真实顺序一致。
 
+以下各语言均遵守同一约定；文档注释写职责，步骤注释写在实现体内。
+
+### Java
+
 ```java
 /**
  * 按用户 ID 批量加载订单并汇总金额。
@@ -24,4 +28,117 @@ public AmountSummary summarize(List<Long> userIds) {
     // 4. 组装返回结果
     ...
 }
+```
+
+### Python
+
+```python
+def summarize(user_ids: list[int]) -> AmountSummary:
+    """按用户 ID 批量加载订单并汇总金额。"""
+    # 1. 校验入参并去重，避免后续 IN 查询重复命中
+    # 2. 按 500 一批查出订单，禁止循环内单条查询
+    # 3. 按 user_id 分组累加金额；无订单的用户记 0
+    # 4. 组装返回结果
+    ...
+```
+
+### Go
+
+```go
+// Summarize 按用户 ID 批量加载订单并汇总金额。
+func Summarize(userIDs []int64) AmountSummary {
+	// 1. 校验入参并去重，避免后续 IN 查询重复命中
+	// 2. 按 500 一批查出订单，禁止循环内单条查询
+	// 3. 按 userID 分组累加金额；无订单的用户记 0
+	// 4. 组装返回结果
+	...
+}
+```
+
+### C#
+
+```csharp
+/// <summary>
+/// 按用户 ID 批量加载订单并汇总金额。
+/// </summary>
+public AmountSummary Summarize(List<long> userIds)
+{
+    // 1. 校验入参并去重，避免后续 IN 查询重复命中
+    // 2. 按 500 一批查出订单，禁止循环内单条查询
+    // 3. 按 userId 分组累加金额；无订单的用户记 0
+    // 4. 组装返回结果
+    ...
+}
+```
+
+### C
+
+```c
+/* 按用户 ID 批量加载订单并汇总金额。 */
+AmountSummary summarize(const int64_t *user_ids, size_t n) {
+    /* 1. 校验入参并去重，避免后续 IN 查询重复命中 */
+    /* 2. 按 500 一批查出订单，禁止循环内单条查询 */
+    /* 3. 按 user_id 分组累加金额；无订单的用户记 0 */
+    /* 4. 组装返回结果 */
+    ...
+}
+```
+
+### C++
+
+```cpp
+/**
+ * 按用户 ID 批量加载订单并汇总金额。
+ */
+AmountSummary Summarize(const std::vector<int64_t>& user_ids) {
+    // 1. 校验入参并去重，避免后续 IN 查询重复命中
+    // 2. 按 500 一批查出订单，禁止循环内单条查询
+    // 3. 按 user_id 分组累加金额；无订单的用户记 0
+    // 4. 组装返回结果
+    ...
+}
+```
+
+### TypeScript
+
+```ts
+/** 按用户 ID 批量加载订单并汇总金额。 */
+function summarize(userIds: number[]): AmountSummary {
+  // 1. 校验入参并去重，避免后续 IN 查询重复命中
+  // 2. 按 500 一批查出订单，禁止循环内单条查询
+  // 3. 按 userId 分组累加金额；无订单的用户记 0
+  // 4. 组装返回结果
+  ...
+}
+```
+
+### Vue
+
+```vue
+<script setup lang="ts">
+/** 按用户 ID 批量加载订单并汇总金额。 */
+async function summarize(userIds: number[]) {
+  // 1. 校验入参并去重，避免后续请求重复命中
+  // 2. 分批请求订单列表，禁止循环内单条请求
+  // 3. 按 userId 分组累加金额；无订单的用户记 0
+  // 4. 写入响应式状态供模板展示
+  ...
+}
+</script>
+
+<template>
+  <!-- 汇总结果：有数据展示列表，空态提示无订单 -->
+  <OrderSummary :items="items" />
+</template>
+```
+
+### HTML
+
+```html
+<!-- 订单汇总区：展示批量汇总结果；无数据时显示空态 -->
+<section class="order-summary">
+  <!-- 1. 标题与筛选条件 -->
+  <!-- 2. 汇总列表主体 -->
+  <!-- 3. 空态 / 加载态占位 -->
+</section>
 ```

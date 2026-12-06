@@ -1,0 +1,24 @@
+---
+description: Rules 总览：core/backend/frontend 始终应用；security 智能触发（并发/竞态/越权/渗透/Web）
+alwaysApply: true
+---
+
+# Instructions
+
+本仓库 rules 按领域分区。`core` / `backend` / `frontend` **始终应用**；`security` 为**智能触发**（按描述在相关任务时拉取）。
+
+## 分区
+
+| 分区 | 路径 | 生效方式 | 覆盖范围 |
+| --- | --- | --- | --- |
+| **core** | `rules/core/` | 始终应用 | 中文注释与改动范围纪律 |
+| **backend** | `rules/backend/` | 始终应用 | API 约定、数据库 DDL/查询/写入、防御式编程、异常日志、写操作安全 |
+| **frontend** | `rules/frontend/` | 始终应用 | TypeScript、Vue、React 与请求交互 |
+| **security** | `rules/security/` | 智能触发 | 并发、竞态、越权、渗透安全、常见 Web 问题 |
+
+## 选用原则
+
+- 改业务/服务端逻辑、API、持久化、SQL/ORM → 看 **backend**。
+- 改页面、组件、前端请求 → 看 **frontend**。
+- 涉及争用、异步乱序、权限、攻击面、Web 安全 → 拉取对应 **security** 规则。
+- 任何改动都遵守 **core**（注释语言、改动范围）。

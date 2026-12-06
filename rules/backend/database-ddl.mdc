@@ -1,0 +1,32 @@
+---
+description: 数据库 DDL：下划线命名、表/列 COMMENT 必填、非负整型优先 UNSIGNED
+globs: "**/*.{java,kt,xml,sql,go,py}"
+alwaysApply: true
+---
+
+# 数据库 DDL
+
+## 命名与 COMMENT
+
+- 表名、列名、索引名等 DDL 标识一律使用 **下划线**（`user_order`、`create_time`），**禁用驼峰**。
+- 建表、改表（含新增列）时，**表与每一列都必须有 `COMMENT`**，用中文写清业务含义；禁止缺 COMMENT 的空表/空列。
+- 修改列含义时同步更新 `COMMENT`，不要留下过时说明。
+- 按业务语义选型：业务上**不会为负**的整型字段（主键、外键、数量、状态码、非负计数等）优先使用 **UNSIGNED**；可能为负或需与有符号体系对齐的字段不要强加无符号。
+
+```sql
+-- ✅
+CREATE TABLE user_order (
+  id           BIGINT UNSIGNED  NOT NULL COMMENT '主键',
+  user_id      BIGINT UNSIGNED  NOT NULL COMMENT '用户 ID',
+  item_count   INT UNSIGNED     NOT NULL COMMENT '商品件数',
+  order_amount DECIMAL(18,2)    NOT NULL COMMENT '订单金额',
+  create_time  DATETIME         NOT NULL COMMENT '创建时间',
+  PRIMARY KEY (id)
+) COMMENT='用户订单';
+
+-- ❌ 驼峰命名、缺失 COMMENT
+CREATE TABLE UserOrder (
+  id BIGINT NOT NULL,
+  userId BIGINT NOT NULL
+);
+```
