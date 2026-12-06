@@ -1,5 +1,6 @@
 ---
 description: 空值与边界处理：集合/字符串判空、分页与批量边界、金额时间等显式处理
+globs: "**/*.{java,kt,go,py,ts,tsx}"
 alwaysApply: false
 ---
 

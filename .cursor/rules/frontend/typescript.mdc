@@ -1,6 +1,6 @@
 ---
 description: 前端 TypeScript：类型够用即可；请求须处理 loading、失败提示与取消
-globs: **/*.ts, **/*.tsx
+globs: "**/*.{ts,tsx}"
 alwaysApply: false
 ---
 

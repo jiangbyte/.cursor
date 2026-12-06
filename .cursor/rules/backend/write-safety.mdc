@@ -1,5 +1,6 @@
 ---
 description: 写操作安全：幂等与并发控制、短事务、事务内禁止远程长 IO
+globs: "**/*.{java,kt,go,py,ts}"
 alwaysApply: false
 ---
 

@@ -1,5 +1,6 @@
 ---
 description: API 约定：分页、GET/POST、body/query 传参、方法参数对象化、入口校验
+globs: "**/*.{java,kt,go,py,ts}"
 alwaysApply: false
 ---
 

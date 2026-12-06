@@ -1,5 +1,6 @@
 ---
 description: 异常处理与日志规范：禁止吞异常、对外不暴露内部细节、日志脱敏
+globs: "**/*.{java,kt,go,py,ts,tsx}"
 alwaysApply: false
 ---
 

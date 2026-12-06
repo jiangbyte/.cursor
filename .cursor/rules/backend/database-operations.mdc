@@ -1,5 +1,6 @@
 ---
 description: 编写或修改 SQL、ORM 查询、Mapper、仓储、批量增删改时必须遵守的数据库约束
+globs: "**/*.{java,kt,xml,sql,go,py}"
 alwaysApply: false
 ---
 
